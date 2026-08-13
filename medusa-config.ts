@@ -59,11 +59,19 @@ module.exports = defineConfig({
     databaseDriverOptions:
       process.env.DATABASE_SSL === "true"
         ? {
-            ssl: {
-              rejectUnauthorized: false,
+            connection: {
+              ssl: {
+                rejectUnauthorized: false,
+              },
             },
           }
-        : undefined,
+        : process.env.DATABASE_SSL === "false"
+          ? {
+              connection: {
+                ssl: false,
+              },
+            }
+          : undefined,
     redisUrl,
     workerMode:
       (process.env.MEDUSA_WORKER_MODE as "shared" | "worker" | "server") ||
@@ -75,6 +83,12 @@ module.exports = defineConfig({
       jwtSecret: process.env.JWT_SECRET,
       cookieSecret: process.env.COOKIE_SECRET,
     },
+    cookieOptions:
+      process.env.COOKIE_SECURE === "true"
+        ? { secure: true }
+        : process.env.COOKIE_SECURE === "false"
+          ? { secure: false }
+          : undefined,
   },
   modules: redisModules,
 })
