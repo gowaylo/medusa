@@ -1,0 +1,30 @@
+app = "waylo-medusa"
+primary_region = "gru"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[processes]
+  server = "./scripts/fly-start.sh server"
+  worker = "./scripts/fly-start.sh worker"
+
+[env]
+  NODE_ENV = "production"
+  PORT = "9000"
+  DATABASE_SSL = "false"
+  STORE_CORS = "https://waylo-medusa.fly.dev"
+  ADMIN_CORS = "https://waylo-medusa.fly.dev"
+  AUTH_CORS = "https://waylo-medusa.fly.dev"
+
+[http_service]
+  internal_port = 9000
+  force_https = true
+  auto_start_machines = true
+  auto_stop_machines = false
+  min_machines_running = 1
+  processes = ["server"]
+
+[[vm]]
+  memory = "2gb"
+  cpu_kind = "shared"
+  cpus = 1
