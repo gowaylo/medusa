@@ -386,6 +386,22 @@ export function getRouteMap({
               ],
             },
             {
+              path: "/backorders",
+              errorElement: <ErrorBoundary />,
+              handle: {
+                breadcrumb: () => "Back Orders",
+              },
+              lazy: () => import("../../routes/waylo-backorders"),
+            },
+            {
+              path: "/backorder-products/:id",
+              errorElement: <ErrorBoundary />,
+              handle: {
+                breadcrumb: () => "Backorder Product",
+              },
+              lazy: () => import("../../routes/waylo-backorder-product"),
+            },
+            {
               path: "/orders",
               errorElement: <ErrorBoundary />,
               handle: {
